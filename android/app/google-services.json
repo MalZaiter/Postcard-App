@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "999388216393",
+    "firebase_url": "https://postcard-6dd2b-default-rtdb.firebaseio.com",
+    "project_id": "postcard-6dd2b",
+    "storage_bucket": "postcard-6dd2b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999388216393:android:bc6a748360b33be94c9398",
+        "android_client_info": {
+          "package_name": "com.example.postcard_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfAjWTiwWahcE-1DQ0dUD55r0DFxbD-Ac"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

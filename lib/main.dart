@@ -7,7 +7,29 @@ import 'screens/welcome_screen.dart';
 import 'screens/sign_up_screen.dart';
 import 'screens/country_web_screen.dart';
 
-void main() {
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
+import 'screens/auth_screen.dart';
+import 'screens/profile_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'services/presence_service.dart';
+import 'screens/buddies_screen.dart';
+
+final PresenceService presenceService = PresenceService();
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  // Start presence if a user is already signed in
+  if (FirebaseAuth.instance.currentUser != null) {
+    presenceService.start();
+  }
+
   runApp(const PostcardApp());
 }
 
@@ -26,8 +48,34 @@ class PostcardApp extends StatefulWidget {
   State<PostcardApp> createState() => _PostcardAppState();
 }
 
-class _PostcardAppState extends State<PostcardApp> {
+class _PostcardAppState extends State<PostcardApp>
+    with WidgetsBindingObserver {
   ThemeMode _themeMode = ThemeMode.light;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (FirebaseAuth.instance.currentUser == null) return;
+
+    if (state == AppLifecycleState.resumed) {
+      presenceService.setOnline();
+      debugPrint('User is online');
+    } else if (state == AppLifecycleState.paused) {
+      presenceService.setOffline();
+      debugPrint('User is offline');
+    }
+  }
 
   void _toggleTheme() {
     setState(() {
@@ -65,6 +113,15 @@ class _PostcardAppState extends State<PostcardApp> {
 
           return CountryWebScreen(country: country);
         },
+      ),
+      GoRoute(path: '/auth', builder: (context, state) => const AuthScreen()),
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: '/buddies',
+        builder: (context, state) => const BuddiesScreen(),
       ),
     ],
   );

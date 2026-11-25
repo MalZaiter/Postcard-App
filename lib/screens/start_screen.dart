@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import 'auth_screen.dart';
 
 class StartScreen extends StatelessWidget {
   final VoidCallback onToggleTheme;
@@ -52,8 +55,12 @@ class StartScreen extends StatelessWidget {
 
             // button
             ElevatedButton(
-              onPressed: () {
-                context.push('/signup');
+              onPressed: () async {
+                if (FirebaseAuth.instance.currentUser == null) {
+                  context.push('/auth');
+                } else {
+                  await openAfterAuth(context);
+                }
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Theme.of(context).colorScheme.primary,
