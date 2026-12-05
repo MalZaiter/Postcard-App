@@ -15,6 +15,8 @@ import 'screens/profile_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'services/presence_service.dart';
 import 'screens/buddies_screen.dart';
+import 'screens/sensor_lab_screen.dart';
+import 'screens/cafes_screen.dart'; // Lab 6
 
 final PresenceService presenceService = PresenceService();
 
@@ -122,6 +124,15 @@ class _PostcardAppState extends State<PostcardApp>
       GoRoute(
         path: '/buddies',
         builder: (context, state) => const BuddiesScreen(),
+      ),
+      GoRoute(
+        path: '/sensors',
+        builder: (context, state) => const SensorLabScreen(),
+      ),
+      // Lab 6
+      GoRoute(
+        path: '/cafes',
+        builder: (context, state) => const CafesScreen(),
       ),
     ],
   );
